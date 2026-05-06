@@ -3,7 +3,6 @@ package com.zdev.docreader.ui.screens.reader
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import org.apache.poi.hwpf.HWPFDocument
-import org.apache.poi.hwpf.extractor.HWPFWordExtractor
 import org.apache.poi.xwpf.usermodel.XWPFDocument
 import java.io.File
 import java.io.FileInputStream
@@ -48,15 +47,17 @@ class ReaderViewModel : ViewModel() {
                         text.toString()
                     }
                 }
+
                 file.extension.equals("doc", ignoreCase = true) -> {
                     HWPFDocument(FileInputStream(file)).use { doc ->
-                        HWPFWordExtractor(doc).text
+                        doc.text   // ✅ Simple, no extractor needed
                     }
                 }
+
                 else -> "Unsupported Word format"
             }
         } catch (e: Exception) {
             "Error reading document: ${e.localizedMessage}"
-        }
+        } as String
     }
 }

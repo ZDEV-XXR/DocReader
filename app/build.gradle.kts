@@ -22,6 +22,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled = true
     }
 
     buildTypes {
@@ -82,9 +83,11 @@ dependencies {
     // Allows us to host a Fragment in a Compose UI
     implementation("androidx.fragment:fragment-compose:1.8.5")
 
-    implementation("org.apache.poi:poi:5.2.5")
-    implementation("org.apache.poi:poi-ooxml:5.2.5")
-    implementation("org.apache.poi:poi-scratchpad:5.2.5")
+    implementation("org.apache.poi:poi:5.4.0")
+    implementation("org.apache.poi:poi-ooxml:5.4.0")
+    implementation("org.apache.poi:poi-scratchpad:5.4.0")
+
+    implementation("androidx.multidex:multidex:2.0.1")
 
     // Image loading (Coil)
     implementation("io.coil-kt:coil-compose:2.6.0")
